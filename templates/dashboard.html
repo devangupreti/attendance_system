@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attendance Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      color: #333;
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #007BFF;
+    }
+    table {
+      width: 60%;
+      margin: 20px auto;
+      border-collapse: collapse;
+      background: #fff;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+    th {
+      background: #007BFF;
+      color: white;
+    }
+  </style>
+  <script>
+    async function fetchLogs() {
+      const response = await fetch('/logs');
+      const logs = await response.json();
+      const tableBody = document.getElementById("logs-body");
+      tableBody.innerHTML = "";
+      logs.reverse().forEach(log => {
+        const row = `<tr><td>${log.name}</td><td>${log.time}</td></tr>`;
+        tableBody.innerHTML += row;
+      });
+    }
+
+    setInterval(fetchLogs, 2000); // Refresh every 2 seconds
+    window.onload = fetchLogs;
+  </script>
+</head>
+<body>
+  <h1>Attendance Dashboard</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Time</th>
+      </tr>
+    </thead>
+    <tbody id="logs-body"></tbody>
+  </table>
+</body>
+</html>
